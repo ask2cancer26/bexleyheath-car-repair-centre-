@@ -64,13 +64,28 @@ nav {
 
 /* RIBBON */
 .ribbon {
-  background: var(--forest); margin-top: 68px; padding: 0.55rem 2.5rem;
-  display: flex; align-items: center; justify-content: center; gap: 3rem; flex-wrap: wrap;
+  background: var(--forest); margin-top: 68px;
+  overflow-x: auto; overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.ribbon::-webkit-scrollbar { display: none; }
+.ribbon-inner {
+  display: flex; align-items: center;
+  padding: 0.6rem 1.5rem;
+  width: max-content; min-width: 100%;
+  justify-content: center;
+}
+@media (max-width: 700px) {
+  .ribbon-inner { justify-content: flex-start; }
 }
 .ribbon-item {
   font-size: 0.7rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
   color: rgba(255,255,255,0.85); display: flex; align-items: center; gap: 0.5rem;
+  white-space: nowrap; padding: 0 1.4rem;
+  border-right: 1px solid rgba(255,255,255,0.15);
 }
+.ribbon-item:last-child { border-right: none; }
 .ribbon-item::before { content: '✓'; color: #a8d5b5; }
 
 /* HERO */
@@ -430,12 +445,14 @@ footer { background: var(--charcoal); border-top: 1px solid rgba(255,255,255,0.0
 </nav>
 
 <div class="ribbon">
-  <div class="ribbon-item">Free Estimates</div>
-  <div class="ribbon-item">Courtesy Car Available</div>
-  <div class="ribbon-item">Free Collection &amp; Delivery</div>
-  <div class="ribbon-item">All Makes &amp; Models</div>
-  <div class="ribbon-item">Insurance Estimates</div>
-  <div class="ribbon-item">30+ Years Experience</div>
+  <div class="ribbon-inner">
+    <div class="ribbon-item">Free Estimates</div>
+    <div class="ribbon-item">Courtesy Car Available</div>
+    <div class="ribbon-item">Free Collection &amp; Delivery</div>
+    <div class="ribbon-item">All Makes &amp; Models</div>
+    <div class="ribbon-item">Insurance Estimates</div>
+    <div class="ribbon-item">30+ Years Experience</div>
+  </div>
 </div>
 
 <div class="hero-wrap">

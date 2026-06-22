@@ -439,10 +439,16 @@ footer { background: var(--charcoal); border-top: 1px solid rgba(255,255,255,0.0
 /* RESPONSIVE */
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; }
-  .hero-wrap::before { display: none; }
+  /* Mobile: full-coverage cream wash + reposition image */
+  .hero-wrap::before {
+    display: block;
+    background: rgba(250,248,245,0.91);
+  }
+  .hero-wrap { background-position: 70% center; }
   .about-grid, .contact-grid { grid-template-columns: 1fr; }
   .ba-grid { grid-template-columns: 1fr 1fr; }
   .reviews-grid { grid-template-columns: 1fr 1fr; }
+  .ba-quote-grid { grid-template-columns: 1fr !important; }
   .services-grid { grid-template-columns: 1fr 1fr; }
   .courtesy-bar { grid-template-columns: 1fr; }
   .credentials { grid-template-columns: 1fr 1fr; }
@@ -453,7 +459,11 @@ footer { background: var(--charcoal); border-top: 1px solid rgba(255,255,255,0.0
 @media (max-width: 600px) {
   .ba-grid, .reviews-grid, .services-grid { grid-template-columns: 1fr; }
   section { padding: 60px 1.5rem; }
-  h1 { font-size: 2.5rem; }
+  h1 { font-size: 2.4rem; }
+  .hero { min-height: unset; padding: 70px 1.5rem 60px; }
+  /* Quote cards: single column on small screens */
+  .ba-quote-grid { grid-template-columns: 1fr !important; }
+  .credentials { grid-template-columns: 1fr 1fr; }
 }
 
 /* ─── BEFORE/AFTER SLIDER ──────────────────────────────── */
@@ -687,7 +697,7 @@ footer { background: var(--charcoal); border-top: 1px solid rgba(255,255,255,0.0
     </div>
 
     <!-- Customer quotes (no photos) -->
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;">
+    <div class="ba-quote-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;">
 
       <div style="background:var(--cream);border:1px solid var(--border);border-radius:4px;padding:1.4rem 1.5rem;">
         <div style="color:var(--star);font-size:0.8rem;margin-bottom:0.6rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
